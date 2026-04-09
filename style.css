@@ -1,0 +1,145 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    user-select: none; /* Prevents accidental text selection while chasing */
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0a0f1e, #0a0a1a);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Courier New', 'Monaco', monospace;
+    cursor: crosshair;
+    position: relative;
+    overflow: hidden;
+}
+
+.container {
+    text-align: center;
+    background: rgba(10, 15, 30, 0.7);
+    backdrop-filter: blur(8px);
+    padding: 2.5rem;
+    border-radius: 2rem;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 25px 45px rgba(0, 0, 0, 0.5);
+    width: 90%;
+    max-width: 600px;
+}
+
+h1 {
+    font-size: 2.2rem;
+    color: #d0b8ff;
+    text-shadow: 0 0 10px #7b2cbf;
+    letter-spacing: 2px;
+    margin-bottom: 1rem;
+}
+
+.taunt {
+    font-size: 1.1rem;
+    color: #a0a8c0;
+    margin-bottom: 2rem;
+    transition: all 0.2s ease;
+    min-height: 3rem;
+}
+
+.ghost-btn {
+    background: linear-gradient(135deg, #ff4d6d, #c9184a);
+    border: none;
+    color: white;
+    font-size: 1.8rem;
+    font-weight: bold;
+    font-family: monospace;
+    padding: 1rem 2rem;
+    border-radius: 60px;
+    cursor: pointer;
+    box-shadow: 0 0 15px rgba(255, 77, 109, 0.5);
+    transition: all 0.08s linear;
+    letter-spacing: 2px;
+    position: relative;
+    width: 220px;
+    white-space: nowrap;
+}
+
+.ghost-btn:hover {
+    transform: scale(1.02);
+    box-shadow: 0 0 25px rgba(255, 77, 109, 0.9);
+}
+
+/* When the button is "scared", it gets a ghost effect */
+.ghost-btn.scared {
+    filter: blur(0.5px);
+    background: linear-gradient(135deg, #a83c54, #7a2e3f);
+}
+
+.scoreboard {
+    margin-top: 2.5rem;
+    background: rgba(0, 0, 0, 0.5);
+    padding: 1rem;
+    border-radius: 1rem;
+    display: flex;
+    justify-content: space-around;
+    font-weight: bold;
+    color: #bbd0ff;
+}
+
+.scoreboard p {
+    font-size: 1.2rem;
+}
+
+.scoreboard span {
+    color: #ffb347;
+    font-size: 1.6rem;
+    font-weight: bold;
+    margin-left: 0.5rem;
+}
+
+.reset-btn {
+    margin-top: 1.5rem;
+    background: #2d2f3e;
+    border: none;
+    color: #cdd6f4;
+    padding: 0.6rem 1.5rem;
+    font-family: monospace;
+    font-size: 1rem;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.reset-btn:hover {
+    background: #3d4050;
+    color: white;
+    transform: scale(0.98);
+}
+
+.evil-laugh {
+    position: fixed;
+    bottom: 15px;
+    right: 20px;
+    font-size: 1.3rem;
+    color: #5a4c6e;
+    opacity: 0.5;
+    font-family: monospace;
+    pointer-events: none;
+    animation: float 3s infinite ease-in-out;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-8px); }
+}
+
+/* responsive */
+@media (max-width: 550px) {
+    .ghost-btn {
+        font-size: 1.2rem;
+        padding: 0.7rem 1.2rem;
+        width: 170px;
+    }
+    h1 {
+        font-size: 1.5rem;
+    }
+}
